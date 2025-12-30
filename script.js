@@ -107,12 +107,19 @@ function convertToBlackWhite() {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     
-    // 设置Canvas尺寸
-    canvas.width = uploadedImage.width;
-    canvas.height = uploadedImage.height;
+    // 获取原始图片的实际尺寸
+    const imgWidth = uploadedImage.naturalWidth;
+    const imgHeight = uploadedImage.naturalHeight;
     
-    // 绘制原始图片
-    ctx.drawImage(uploadedImage, 0, 0);
+    // 设置Canvas尺寸为图片的实际尺寸
+    canvas.width = imgWidth;
+    canvas.height = imgHeight;
+    
+    // 清除Canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // 绘制原始图片（确保完整绘制）
+    ctx.drawImage(uploadedImage, 0, 0, imgWidth, imgHeight);
     
     // 获取像素数据
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
