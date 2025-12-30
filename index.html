@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片转黑白工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>图片转黑白工具</h1>
+            <p>上传图片，一键转换为黑白效果</p>
+        </header>
+
+        <main>
+            <!-- 图片上传区域 -->
+            <section class="upload-section">
+                <div id="upload-area" class="upload-area">
+                    <div class="upload-content">
+                        <div class="upload-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        </div>
+                        <p>点击或拖拽图片到此处上传</p>
+                        <input type="file" id="file-input" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 图片显示区域 -->
+            <section class="preview-section">
+                <div class="image-container">
+                    <div class="image-box">
+                        <h3>原始图片</h3>
+                        <div id="original-image" class="image-placeholder">
+                            <p>原始图片将显示在这里</p>
+                        </div>
+                    </div>
+                    <div class="image-box">
+                        <h3>黑白图片</h3>
+                        <div id="bw-image" class="image-placeholder">
+                            <p>转换后的黑白图片将显示在这里</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 控制按钮区域 -->
+            <section class="controls">
+                <button id="convert-btn" class="btn btn-primary" disabled>转换为黑白</button>
+                <button id="download-btn" class="btn btn-secondary" disabled>下载图片</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
