@@ -133,6 +133,13 @@ function convertToBlackWhite() {
         return;
     }
     
+    // 添加加载状态
+    convertBtn.innerHTML = '转换中...';
+    convertBtn.disabled = true;
+    
+    // 在黑白图片区域显示加载提示
+    bwImageContainer.innerHTML = '<div class="loading-container"><div class="loading-spinner"></div><div class="loading-text">处理中，请稍候...</div></div>';
+    
     // 创建Canvas元素
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
@@ -193,8 +200,15 @@ function convertToBlackWhite() {
     // 保存转换后的图片
     convertedImage = canvas.toDataURL('image/png');
     
-    // 启用下载按钮
+    // 恢复转换按钮状态
+    convertBtn.innerHTML = '转换为黑白';
+    
+    // 启用下载按钮并添加动画效果
     downloadBtn.disabled = false;
+    downloadBtn.classList.add('pulse-animation');
+    setTimeout(() => {
+        downloadBtn.classList.remove('pulse-animation');
+    }, 1000);
 }
 
 // 显示黑白图片

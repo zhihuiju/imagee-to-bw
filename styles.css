@@ -7,9 +7,128 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #5c6ac4 0%, #667eea 50%, #764ba2 100%);
     min-height: 100vh;
     color: #333;
+    overflow-x: hidden;
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+}
+
+/* 渐变背景动画 */
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* 添加页面背景装饰效果 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(118, 75, 162, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 80%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 70%, rgba(118, 75, 162, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 10% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+    z-index: -1;
+    animation: backgroundFloat 20s ease-in-out infinite;
+}
+
+/* 增加背景深度感 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.1) 100%),
+                linear-gradient(to right, transparent 0%, rgba(102, 126, 234, 0.03) 50%, transparent 100%);
+    z-index: -1;
+    pointer-events: none;
+    animation: backgroundShift 30s ease-in-out infinite;
+}
+
+/* 背景微动效果 */
+@keyframes backgroundShift {
+    0%, 100% {
+        transform: translateX(0) translateY(0);
+    }
+    33% {
+        transform: translateX(-10px) translateY(5px);
+    }
+    66% {
+        transform: translateX(5px) translateY(-10px);
+    }
+}
+
+/* 背景装饰动画 */
+@keyframes backgroundFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+/* 元素进入动画 */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 微交互动画 */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
 }
 
 .container {
@@ -21,47 +140,102 @@ body {
 /* 头部样式 */
 header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 80px;
     color: white;
+    animation: fadeInDown 1s ease-out 0.1s both;
 }
 
 header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.9) 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    display: inline-block;
+    animation: shimmer 3s ease-in-out infinite;
+    background-size: 200% 100%;
+}
+
+header h1::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+    border-radius: 2px;
+    animation: pulse 2s ease-in-out infinite;
 }
 
 header p {
-    font-size: 1.1rem;
-    opacity: 0.9;
+    font-size: 1.2rem;
+    opacity: 0.95;
+    font-weight: 400;
+    margin-top: 20px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 /* 上传区域样式 */
 .upload-section {
-    margin-bottom: 40px;
+    margin-bottom: 50px;
+    animation: fadeInUp 1s ease-out 0.2s both;
 }
 
 .upload-area {
     border: 3px dashed rgba(255, 255, 255, 0.6);
-    border-radius: 15px;
-    padding: 60px 20px;
+    border-radius: 20px;
+    padding: 70px 20px;
     text-align: center;
-    background-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+    backdrop-filter: blur(20px);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+}
+
+.upload-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
 }
 
 .upload-area:hover {
     border-color: rgba(255, 255, 255, 0.9);
-    background-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.upload-area:hover::before {
+    opacity: 1;
 }
 
 .upload-area.dragover {
     border-color: #4CAF50;
-    background-color: rgba(76, 175, 80, 0.1);
+    background-color: rgba(76, 175, 80, 0.15);
+    transform: scale(1.02);
+    box-shadow: 0 15px 40px rgba(76, 175, 80, 0.3);
+    border-style: solid;
+}
+
+.upload-area.dragover::before {
+    opacity: 1;
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, transparent 100%);
 }
 
 .upload-content {
@@ -70,10 +244,27 @@ header p {
 
 .upload-icon {
     margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
 }
 
 .upload-icon svg {
     color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.upload-area:hover .upload-icon svg {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* 浮动动画 */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
 }
 
 .upload-content p {
@@ -83,101 +274,263 @@ header p {
 
 /* 图片预览区域 */
 .preview-section {
-    margin-bottom: 40px;
+    margin-bottom: 50px;
+    animation: fadeInUp 1s ease-out 0.4s both;
 }
 
 .image-container {
     display: flex;
-    gap: 30px;
+    gap: 40px;
     justify-content: center;
     flex-wrap: wrap;
+    margin: 0 auto;
+    max-width: 1200px;
 }
 
 .image-box {
-    background-color: white;
-    border-radius: 15px;
-    padding: 20px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-    max-width: 500px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12), 0 5px 15px rgba(0, 0, 0, 0.08);
+    max-width: 520px;
     width: 100%;
-    transition: transform 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transform-origin: center bottom;
+    perspective: 1000px;
+}
+
+.image-box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.image-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
 }
 
 .image-box:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2), 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.image-box:hover::after {
+    opacity: 1;
+}
+
+.image-box:hover h3 {
+    transform: translateY(-3px);
+}
+
+.image-box:hover .image-placeholder {
+    transform: translateY(-5px) scale(1.01);
 }
 
 .image-box h3 {
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     color: #667eea;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: relative;
+    padding-bottom: 10px;
+    transition: transform 0.3s ease;
+    z-index: 1;
+}
+
+.image-box h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #667eea, transparent);
+    border-radius: 1px;
 }
 
 .image-placeholder {
     width: 100%;
-    height: 300px;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
+    height: 350px;
+    border: 2px dashed #e0e0e0;
+    border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f5f5f5;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
     overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+    background-color: #f8f9fa;
+}
+
+.image-placeholder::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(102, 126, 234, 0.03) 10px,
+        rgba(102, 126, 234, 0.03) 20px
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background-size: 100% 100%;
+    animation: placeholderShimmer 20s linear infinite;
+}
+
+.image-placeholder:hover::before {
+    opacity: 1;
 }
 
 .image-placeholder p {
-    color: #999;
+    color: #6c757d;
     font-size: 1.1rem;
+    font-weight: 500;
+    text-align: center;
+    padding: 0 20px;
+    z-index: 1;
+    transition: all 0.3s ease;
 }
 
-.image-placeholder img {
+.image-placeholder:hover p {
+    transform: translateY(-5px);
+}
+
+.image-placeholder img,
+.image-placeholder canvas {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    display: block;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    animation: imageFadeIn 0.6s ease-out forwards;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+
+.image-placeholder img:hover,
+.image-placeholder canvas:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 图片淡入动画 */
+@keyframes imageFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 占位符闪烁动画 */
+@keyframes placeholderShimmer {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
 }
 
 /* 控制按钮样式 */
 .controls {
     text-align: center;
     display: flex;
-    gap: 20px;
+    gap: 30px;
     justify-content: center;
     flex-wrap: wrap;
+    margin-bottom: 50px;
+    animation: fadeInUp 1s ease-out 0.6s both;
 }
 
 .btn {
-    padding: 12px 30px;
-    font-size: 1.1rem;
-    font-weight: 600;
+    padding: 15px 40px;
+    font-size: 1.15rem;
+    font-weight: 700;
     border: none;
-    border-radius: 25px;
+    border-radius: 30px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    min-width: 200px;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.1s ease;
 }
 
 .btn-primary {
-    background-color: #4CAF50;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3), 0 2px 5px rgba(102, 126, 234, 0.15);
 }
 
 .btn-primary:hover:not(:disabled) {
-    background-color: #45a049;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    background: linear-gradient(135deg, #5c6ac4 0%, #667eea 100%);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.45), 0 5px 15px rgba(102, 126, 234, 0.25);
 }
 
 .btn-secondary {
-    background-color: #2196F3;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
     color: white;
+    box-shadow: 0 8px 20px rgba(240, 147, 251, 0.3), 0 2px 5px rgba(240, 147, 251, 0.15);
 }
 
 .btn-secondary:hover:not(:disabled) {
-    background-color: #0b7dda;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+    background: linear-gradient(135deg, #ee82e6 0%, #f093fb 100%);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(240, 147, 251, 0.45), 0 5px 15px rgba(240, 147, 251, 0.25);
 }
 
 .btn:disabled {
@@ -187,46 +540,159 @@ header p {
     box-shadow: none;
 }
 
+/* 按钮脉冲动画 */
+.pulse-animation {
+    animation: pulse 0.6s ease-in-out;
+}
+
+/* 图片加载动画 */
+.loading-spinner {
+    border: 4px solid rgba(102, 126, 234, 0.3);
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 15px;
+    color: #6c757d;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.loading-text {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* 状态指示器 */
+.status-message {
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-weight: 500;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.status-success {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+    border-left: 4px solid #4CAF50;
+}
+
+.status-error {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #F44336;
+    border-left: 4px solid #F44336;
+}
+
+.status-info {
+    background-color: rgba(33, 150, 243, 0.1);
+    color: #2196F3;
+    border-left: 4px solid #2196F3;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
 /* 响应式设计 */
+@media (max-width: 992px) {
+    .image-container {
+        gap: 30px;
+    }
+    
+    .image-box {
+        max-width: 450px;
+    }
+}
+
 @media (max-width: 768px) {
     header h1 {
-        font-size: 2rem;
+        font-size: 2.2rem;
+    }
+    
+    header p {
+        font-size: 1.1rem;
     }
     
     .upload-area {
-        padding: 40px 20px;
+        padding: 60px 20px;
+        margin-bottom: 40px;
     }
     
     .image-container {
         flex-direction: column;
         align-items: center;
+        gap: 35px;
     }
     
     .image-box {
         width: 100%;
         max-width: 100%;
+        padding: 20px;
+    }
+    
+    .image-placeholder {
+        height: 300px;
     }
     
     .controls {
         flex-direction: column;
         align-items: center;
+        gap: 25px;
+        margin-bottom: 40px;
     }
     
     .btn {
-        width: 200px;
+        width: 220px;
+        padding: 14px 35px;
+        font-size: 1.1rem;
     }
 }
 
 @media (max-width: 480px) {
     .container {
-        padding: 10px;
+        padding: 15px;
+    }
+    
+    header {
+        margin-bottom: 40px;
     }
     
     header h1 {
-        font-size: 1.8rem;
+        font-size: 1.9rem;
+    }
+    
+    header p {
+        font-size: 1rem;
+    }
+    
+    .upload-area {
+        padding: 50px 20px;
+        margin-bottom: 35px;
+    }
+    
+    .image-box {
+        padding: 18px;
     }
     
     .image-placeholder {
         height: 250px;
+    }
+    
+    .btn {
+        width: 200px;
+        padding: 13px 30px;
+        font-size: 1rem;
     }
 }
