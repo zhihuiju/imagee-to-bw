@@ -73,6 +73,9 @@ function processImage(file) {
     
     reader.onload = (e) => {
         const image = new Image();
+        // 设置crossOrigin属性，避免跨域问题
+        image.crossOrigin = 'anonymous';
+        
         image.onload = () => {
             uploadedImage = image;
             displayOriginalImage(image);
@@ -83,9 +86,25 @@ function processImage(file) {
             // 启用转换按钮
             convertBtn.disabled = false;
             downloadBtn.disabled = true;
+            
+            // 打印图片尺寸信息用于调试
+            console.log('图片加载完成:', {
+                naturalWidth: image.naturalWidth,
+                naturalHeight: image.naturalHeight,
+                width: image.width,
+                height: image.height
+            });
+        };
+        
+        image.onerror = () => {
+            alert('图片加载失败，请重试！');
         };
         
         image.src = e.target.result;
+    };
+    
+    reader.onerror = () => {
+        alert('文件读取失败，请重试！');
     };
     
     reader.readAsDataURL(file);
@@ -94,14 +113,25 @@ function processImage(file) {
 // 显示原始图片
 function displayOriginalImage(image) {
     originalImageContainer.innerHTML = '';
+    // 移除可能影响图片显示的样式
+    image.style.removeProperty('width');
+    image.style.removeProperty('height');
+    // 只设置最大尺寸限制，保持图片原始比例
     image.style.maxWidth = '100%';
     image.style.maxHeight = '100%';
+    image.style.objectFit = 'contain'; // 确保图片完整显示
     originalImageContainer.appendChild(image);
 }
 
 // 将图片转换为黑白
 function convertToBlackWhite() {
     if (!uploadedImage) return;
+    
+    // 确保图片已经完全加载
+    if (!uploadedImage.complete || uploadedImage.naturalWidth === 0) {
+        alert('图片尚未完全加载，请稍后再试！');
+        return;
+    }
     
     // 创建Canvas元素
     const canvas = document.createElement('canvas');
@@ -111,15 +141,32 @@ function convertToBlackWhite() {
     const imgWidth = uploadedImage.naturalWidth;
     const imgHeight = uploadedImage.naturalHeight;
     
+    // 打印Canvas尺寸信息用于调试
+    console.log('创建Canvas:', { width: imgWidth, height: imgHeight });
+    
     // 设置Canvas尺寸为图片的实际尺寸
     canvas.width = imgWidth;
     canvas.height = imgHeight;
     
+    // 确保Canvas样式不会影响其实际尺寸
+    canvas.style.width = '';
+    canvas.style.height = '';
+    
     // 清除Canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     
+    // 重置变换矩阵
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    
     // 绘制原始图片（确保完整绘制）
-    ctx.drawImage(uploadedImage, 0, 0, imgWidth, imgHeight);
+    try {
+        ctx.drawImage(uploadedImage, 0, 0, imgWidth, imgHeight);
+        console.log('图片绘制完成');
+    } catch (error) {
+        console.error('图片绘制失败:', error);
+        alert('图片转换失败，请重试！');
+        return;
+    }
     
     // 获取像素数据
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -153,9 +200,23 @@ function convertToBlackWhite() {
 // 显示黑白图片
 function displayBWImage(canvas) {
     bwImageContainer.innerHTML = '';
+    
+    // 设置Canvas显示样式，确保完整显示
     canvas.style.maxWidth = '100%';
     canvas.style.maxHeight = '100%';
+    canvas.style.display = 'block';
+    canvas.style.margin = '0 auto';
+    canvas.style.objectFit = 'contain';
+    
     bwImageContainer.appendChild(canvas);
+    
+    // 打印最终Canvas显示信息用于调试
+    console.log('Canvas显示尺寸:', {
+        width: canvas.style.width,
+        height: canvas.style.height,
+        maxWidth: canvas.style.maxWidth,
+        maxHeight: canvas.style.maxHeight
+    });
 }
 
 // 下载图片
