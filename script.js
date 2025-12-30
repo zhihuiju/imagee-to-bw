@@ -411,10 +411,35 @@ function displayBatchResults() {
     // 清空结果容器
     resultsContainer.innerHTML = '';
     
+    // 计算统计信息
+    const stats = {
+        total: batchResults.length,
+        success: batchResults.filter(result => result.status === 'success').length,
+        failed: batchResults.filter(result => result.status !== 'success').length
+    };
+    
+    // 更新统计信息显示
+    document.getElementById('total-count').textContent = stats.total;
+    document.getElementById('success-count').textContent = stats.success;
+    document.getElementById('error-count').textContent = stats.failed;
+    
+    // 更新筛选按钮的数量
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    if (filterButtons.length > 0) {
+        filterButtons[0].textContent = `全部 (${stats.total})`;
+        filterButtons[1].textContent = `成功 (${stats.success})`;
+        filterButtons[2].textContent = `失败 (${stats.failed})`;
+    }
+    
+    // 启用/禁用批量下载按钮
+    const batchDownloadBtn = document.getElementById('batch-download-btn');
+    batchDownloadBtn.disabled = stats.success === 0;
+    batchDownloadBtn.onclick = downloadAllBatchImages;
+    
     // 创建结果卡片
     batchResults.forEach((result, index) => {
         const resultCard = document.createElement('div');
-        resultCard.className = 'batch-result-card';
+        resultCard.className = `batch-result-card ${result.status}`;
         
         if (result.status === 'success') {
             resultCard.innerHTML = `
@@ -423,7 +448,11 @@ function displayBatchResults() {
                     <span class="status-success">成功</span>
                 </div>
                 <div class="result-preview">
-                    <img src="http://localhost:5000${result.processed_image}" alt="处理结果" />
+                    <div class="preview-loading">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <img src="http://localhost:5000${result.processed_image}" alt="处理结果" onload="this.parentNode.classList.remove('loading');" />
+                    <div class="preview-zoom-overlay" onclick="zoomImage(this.parentNode.querySelector('img'))"></div>
                 </div>
                 <div class="result-actions">
                     <button class="btn btn-secondary" onclick="downloadBatchImage(${index})">下载</button>
@@ -444,8 +473,54 @@ function displayBatchResults() {
         resultsContainer.appendChild(resultCard);
     });
     
+    // 添加筛选事件监听
+    addFilterEventListeners();
+    
     // 显示结果区域
     resultsSection.style.display = 'block';
+}
+
+// 添加筛选事件监听
+function addFilterEventListeners() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const resultCards = document.querySelectorAll('.batch-result-card');
+    
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // 更新活跃状态
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // 筛选结果
+            const filter = btn.dataset.filter;
+            
+            // 添加筛选中类，启用过渡效果
+            resultCards.forEach(card => {
+                card.classList.add('filtering');
+            });
+            
+            // 执行筛选逻辑
+            resultCards.forEach(card => {
+                const shouldShow = 
+                    filter === 'all' || 
+                    (filter === 'success' && card.classList.contains('success')) ||
+                    (filter === 'failed' && !card.classList.contains('success'));
+                
+                if (shouldShow) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            
+            // 动画结束后移除筛选中类
+            setTimeout(() => {
+                resultCards.forEach(card => {
+                    card.classList.remove('filtering');
+                });
+            }, 300); // 与CSS过渡时间匹配
+        });
+    });
 }
 
 // 下载批量处理的图片
@@ -470,6 +545,31 @@ function downloadBatchImage(index) {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+}
+
+// 批量下载所有成功的图片
+function downloadAllBatchImages() {
+    const successfulResults = batchResults.filter(result => result.status === 'success');
+    if (successfulResults.length === 0) return;
+    
+    // 下载每张成功的图片
+    successfulResults.forEach((result, index) => {
+        // 使用setTimeout来避免浏览器下载限制
+        setTimeout(() => {
+            const outputFormat = document.getElementById('output-format').value;
+            const link = document.createElement('a');
+            link.href = 'http://localhost:5000' + result.processed_image;
+            
+            // 从原始文件名提取基本名称
+            const baseName = result.original_filename.replace(/\.[^/.]+$/, "");
+            link.download = `${baseName}_bw.${outputFormat}`;
+            
+            // 触发下载
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }, index * 200); // 每张图片间隔200ms下载
+    });
 }
 
 // 初始化应用

@@ -113,6 +113,33 @@
             <!-- 批量处理结果区域 -->
             <section id="batch-results-section" class="batch-results-section" style="display: none;">
                 <h3>批量处理结果</h3>
+                <!-- 结果控制栏 -->
+                <div class="results-controls">
+                    <!-- 筛选按钮组 -->
+                    <div class="results-filter">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="success">成功</button>
+                        <button class="filter-btn" data-filter="error">失败</button>
+                    </div>
+                    <!-- 批量下载按钮 -->
+                    <button id="batch-download-btn" class="btn btn-primary" disabled>批量下载</button>
+                    <!-- 统计信息 -->
+                    <div class="results-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="total-count">0</div>
+                            <div class="stat-label">总数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="success-count">0</div>
+                            <div class="stat-label">成功</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="error-count">0</div>
+                            <div class="stat-label">失败</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 结果容器 -->
                 <div id="batch-results-container" class="batch-results-container">
                 </div>
             </section>

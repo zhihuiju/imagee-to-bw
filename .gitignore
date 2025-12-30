@@ -1,0 +1,27 @@
+# 日志文件
+*.log
+
+# 处理后的图片
+backend/processed/
+
+# 临时文件
+*.tmp
+*.temp
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器文件
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 依赖文件
+node_modules/
+__pycache__/
+
+# Python虚拟环境
+venv/
+.env
