@@ -16,13 +16,71 @@
         <main>
             <!-- 图片上传区域 -->
             <section class="upload-section">
-                <div id="upload-area" class="upload-area">
-                    <div class="upload-content">
-                        <div class="upload-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <div class="upload-options">
+                    <div class="option-group">
+                        <h4>单张上传</h4>
+                        <div id="upload-area" class="upload-area">
+                            <div class="upload-content">
+                                <div class="upload-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                </div>
+                                <p>点击或拖拽图片到此处上传</p>
+                                <input type="file" id="file-input" accept="image/*" style="display: none;">
+                            </div>
                         </div>
-                        <p>点击或拖拽图片到此处上传</p>
-                        <input type="file" id="file-input" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="option-group">
+                        <h4>批量上传</h4>
+                        <div class="batch-upload-area">
+                            <div class="batch-upload-content">
+                                <div class="upload-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                </div>
+                                <p>点击或拖拽多张图片到此处</p>
+                                <input type="file" id="batch-file-input" accept="image/*" multiple style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 参数调整区域 -->
+            <section class="settings-section">
+                <h3>图片调整参数</h3>
+                <div class="settings-container">
+                    <div class="setting-group">
+                        <label for="brightness">亮度</label>
+                        <input type="range" id="brightness" min="-100" max="100" value="0">
+                        <span id="brightness-value">0</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="contrast">对比度</label>
+                        <input type="range" id="contrast" min="0" max="200" value="100">
+                        <span id="contrast-value">100</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="sharpness">锐度</label>
+                        <input type="range" id="sharpness" min="0" max="200" value="100">
+                        <span id="sharpness-value">100</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="smoothness">平滑度</label>
+                        <input type="range" id="smoothness" min="0" max="50" value="0">
+                        <span id="smoothness-value">0</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="rotation">旋转角度</label>
+                        <input type="range" id="rotation" min="0" max="359" value="0">
+                        <span id="rotation-value">0</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="output-format">输出格式</label>
+                        <select id="output-format">
+                            <option value="png">PNG</option>
+                            <option value="jpg">JPG</option>
+                            <option value="gif">GIF</option>
+                            <option value="webp">WebP</option>
+                        </select>
                     </div>
                 </div>
             </section>
@@ -49,6 +107,14 @@
             <section class="controls">
                 <button id="convert-btn" class="btn btn-primary" disabled>转换为黑白</button>
                 <button id="download-btn" class="btn btn-secondary" disabled>下载图片</button>
+                <button id="batch-convert-btn" class="btn btn-primary" disabled>批量转换</button>
+            </section>
+            
+            <!-- 批量处理结果区域 -->
+            <section id="batch-results-section" class="batch-results-section" style="display: none;">
+                <h3>批量处理结果</h3>
+                <div id="batch-results-container" class="batch-results-container">
+                </div>
             </section>
         </main>
     </div>
